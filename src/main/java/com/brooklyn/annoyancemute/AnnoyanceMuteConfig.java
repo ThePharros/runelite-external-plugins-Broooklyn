@@ -171,12 +171,12 @@ public interface AnnoyanceMuteConfig extends Config
 	}
 
 	@ConfigItem(
-		keyName = "muteIceSpells",
+		keyName = "muteIceSpellsImpact",
 		name = "Ice Spells Impact",
 		description = "Mutes the sounds of Ice Barrage, Ice Blitz, etc. when they land",
 		section = combatSection
 	)
-	default boolean muteIceSpells()
+	default boolean muteIceSpellsImpact()
 	{
 		return false;
 	}

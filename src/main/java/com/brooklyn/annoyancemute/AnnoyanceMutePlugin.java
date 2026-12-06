@@ -598,7 +598,7 @@ public class AnnoyanceMutePlugin extends Plugin
 		{
 			addGeneric(SoundEffectID.CANNON_SPIN, SoundEffectID.SHATTERED_CANNON_SPIN);
 		}
-		if (config.muteIceSpells())
+		if (config.muteIceSpellsImpact())
 		{
 			addGeneric(SoundEffectID.ICE_BARRAGE_LAND, SoundEffectID.ICE_BLITZ_LAND,
 					SoundEffectID.ICE_BURST_LAND, SoundEffectID.ICE_RUSH_LAND);
@@ -1294,6 +1294,7 @@ public class AnnoyanceMutePlugin extends Plugin
 		migrateMuteAll("muteWoodcutting", "muteWoodcuttingMode");
 		migrateMuteAll("muteFishing", "muteFishingMode");
 		migrateMuteAll("muteFletching", "muteFletchingMode");
+		migrateMuteAllSplit("muteIceSpells", "muteIceSpellsImpact", "muteIceSpellsCast");
 	}
 
 	// Teleport used to be two checkboxes, "Teleport" and "Teleport (only others)", it is now a single Off / Only Others / All option
@@ -1377,6 +1378,34 @@ public class AnnoyanceMutePlugin extends Plugin
 		else if ("false".equals(value))
 		{
 			configManager.setConfiguration(CONFIG_GROUP, newKey, MuteMode.OFF);
+		}
+
+		configManager.unsetConfiguration(CONFIG_GROUP, oldKey);
+
+	}
+
+	// Ice Spells used to be a plain checkbox under the same key, enabled meant mute both cast and impact sounds
+	// It is now split into Ice Spells Impact and Ice Spells Cast as two booleans for customization combinations
+	private void migrateMuteAllSplit(String oldKey, String... newKeys)
+	{
+		String value = configManager.getConfiguration(CONFIG_GROUP, oldKey);
+		if (value == null || newKeys == null || newKeys.length == 0)
+		{
+			return;
+		}
+		if ("true".equals(value))
+		{
+			for (String newKey : newKeys)
+			{
+				configManager.setConfiguration(CONFIG_GROUP, newKey, true);
+			}
+		}
+		else if ("false".equals(value))
+		{
+			for (String newKey : newKeys)
+			{
+				configManager.setConfiguration(CONFIG_GROUP, newKey, false);
+			}
 		}
 
 		configManager.unsetConfiguration(CONFIG_GROUP, oldKey);
